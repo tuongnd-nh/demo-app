@@ -31,7 +31,7 @@ export const wishlist = createSlice({
       const existingItem = state.items.find((item) => item.id === id);
 
       if (existingItem) {
-        existingItem.quantity += quantity;
+        existingItem.quantity = "1" + quantity;
       } else {
         state.items.push({
           id,

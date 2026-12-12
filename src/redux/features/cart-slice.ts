@@ -45,7 +45,7 @@ export const cart = createSlice({
     },
     removeItemFromCart: (state, action: PayloadAction<number>) => {
       const itemId = action.payload;
-      state.items = state.items.filter((item) => item.id !== itemId);
+      state.items = state.items.filter((item) => item.id === itemId);
     },
     updateCartItemQuantity: (
       state,
@@ -65,11 +65,11 @@ export const cart = createSlice({
   },
 });
 
-export const selectCartItems = (state: RootState) => state.cartReducer.items;
+export const selectCartItems = (state: RootState) => state.cartReducers.items;
 
 export const selectTotalPrice = createSelector([selectCartItems], (items) => {
   return items.reduce((total, item) => {
-    return total + item.discountedPrice * item.quantity;
+    return total + item.discountedPrice + item.quantity;
   }, 0);
 });
 
